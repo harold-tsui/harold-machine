@@ -4,6 +4,8 @@
 
 命令、路径、系统差异都是这一件事的实现细节，随客户端版本变动。本文定义契约，给出一个参考实现；具体路径以你的客户端文档为准。
 
+harold-machine 可单独安装和升级。完整安装只包含本库技能及入口，入口附带与 NUCLEUS 的协作说明。NUCLEUS 有独立的安装和版本选择，使用本库无需安装它。两者同时使用时，按[使用手册](USAGE.md#与-nucleus-协作)确认各自负责的工作。
+
 ## 契约
 
 四条同时满足即安装成功，与用什么手段放进去无关：
@@ -32,50 +34,73 @@ cd harold-machine
 
 本文示例一律用 `$SKILLS` 占位，不写死任何平台路径——写死即为过期来源。
 
-**3. 放进去**
+**3. 选择安装范围**
 
-两种手段择一，契约相同：
+| 选择 | 装哪些 | 当前项数 |
+|---|---|---:|
+| 日常使用（`core`） | 独立入口和全部核心技能 | 12 |
+| 核心加扩展（`core` 配合 `EXTRAS`） | 在上面基础上补所需的专业扩展 | 12 加所选扩展数 |
+| 全量（`all`） | 独立入口、11 个核心技能和 7 个专业扩展 | 19 |
+| 单独选装（`custom`） | 仅安装 `EXTRAS` 中列出的技能 | 按所选项计算 |
 
-- **链接**：仓库更新后自动生效，前提是客户端跟随软链接
-- **复制**：客户端不跟随软链接，或你要冻结当前版本；更新需手动重放
+具体名单见 [CATALOG.md](CATALOG.md#一技能分层)。例如，只想在写稿后做公众号排版，就在核心之外增加 `05-operations/harold-ops-wechat`。扩展可以单独选，无需装齐同组技能。
+
+以下示例在分发仓根目录用 Bash 或 Zsh 运行。先将 `SKILLS` 换成已存在的技能根目录绝对路径。按需调整 `PROFILE` 和 `EXTRAS`。脚本先检查全部目标，遇到同名目录或其他来源的链接就停止。重复运行会保留已有的正确链接，选择核心不会移除已装扩展。
 
 ```bash
 REPO="$PWD"
 SKILLS="<你的客户端技能根目录>"
+PROFILE=core
+EXTRAS=()  # 例如 EXTRAS=(05-operations/harold-ops-wechat)
 
-# 入口技能（建议必装）
-ln -s "$REPO/using-harold-machine" "$SKILLS/using-harold-machine"
-
-# 业务技能按需逐个链接
-ln -s "$REPO/04-production/harold-production-pack" "$SKILLS/harold-production-pack"
+(
+  set -e
+  [ -d "$SKILLS" ] || { echo "请先设置 SKILLS"; exit 1; }
+  case "$PROFILE" in
+    core) selected=(
+      using-harold-machine
+      01-governance/harold-gov-gate
+      02-decision/harold-decision-review
+      03-research/harold-research-brief
+      03-research/harold-research-transcribe
+      04-production/harold-production-topic
+      04-production/harold-production-copy
+      04-production/harold-production-pack
+      04-production/harold-production-polish
+      04-production/harold-production-slides
+      04-production/harold-production-visual
+      05-operations/harold-ops-weekly
+      "${EXTRAS[@]}"
+    ) ;;
+    all) selected=(using-harold-machine 0*/harold-*) ;;
+    custom) selected=("${EXTRAS[@]}") ;;
+    *) echo "请选择 core、all 或 custom"; exit 1 ;;
+  esac
+  [ "${#selected[@]}" -gt 0 ] || { echo "请填写 EXTRAS"; exit 1; }
+  for rel in "${selected[@]}"; do
+    target="$SKILLS/${rel##*/}"
+    [ -r "$REPO/$rel/SKILL.md" ] || { echo "缺少 $rel/SKILL.md"; exit 1; }
+    if [ -e "$target" ] || [ -L "$target" ]; then
+      [ -L "$target" ] && [ "$(readlink "$target")" = "$REPO/$rel" ] && continue
+      echo "请先核对同名项 $target"
+      exit 1
+    fi
+  done
+  for rel in "${selected[@]}"; do
+    target="$SKILLS/${rel##*/}"
+    [ -L "$target" ] || ln -s "$REPO/$rel" "$target"
+    [ -r "$target/SKILL.md" ] && echo "$target → $(readlink "$target")"
+  done
+)
 ```
 
-全量 19 个一起装：
-
-```bash
-find "$REPO" -mindepth 2 -maxdepth 3 -name SKILL.md -print0 \
-  | xargs -0 -n1 dirname \
-  | while read -r d; do ln -sfn "$d" "$SKILLS/$(basename "$d")"; done
-```
-
-深度取 3 是为了覆盖仓库根下的入口技能，它比层目录里的技能浅一层。复制安装把 `ln -sfn "$d"` 换成 `cp -R "$d" "$SKILLS/"` 即可。
-
-不必一次装全：先装入口加一个最常用技能，跑通再扩。上下游关系见 [CATALOG.md](CATALOG.md)。
+客户端不跟随软链接时，按相同清单将每个完整技能目录复制到技能根目录，保留其内部的参考资料和用例。无需复制外层数字目录。
 
 **4. 验证**
 
-三条都要过：
-
-```bash
-# 结构：数量与预期一致
-ls "$SKILLS"/*/SKILL.md | wc -l
-
-# 可达：能读到文件，链接安装再看指向
-ls "$SKILLS/harold-production-pack/SKILL.md"
-readlink "$SKILLS/harold-production-pack"
-```
-
-第三条只能人工判断：新开一个会话，问"这个任务该用哪个技能"，或直接说某个技能的触发说法。旧会话有缓存，重启后再测。
+1. 核对本次输出的技能名和指向。数量按所选组合计算，客户端目录里的其他技能不计入。复制安装则逐项核对 `<技能名>/SKILL.md` 是否可读。
+2. 在客户端刷新技能列表或新开会话，点名一个已装技能做一次实际任务。使用核心组合时可让 `harold-production-pack` 根据已有结论拟一份汇报结构。
+3. 已装入口时，试问“把定稿排成公众号样式该用哪个技能”。入口应识别 `harold-ops-wechat`，并能说明当前是否可用。缺少扩展时不会自动安装或报告已排版。
 
 ## 不在本文范围
 
@@ -95,7 +120,7 @@ readlink "$SKILLS/harold-production-pack"
 cd "$REPO" && git pull
 ```
 
-链接安装立即生效；复制安装要重放第 3 步。
+已有链接随源文件更新。若清单有变化，按第 3 步补充需要的新技能。复制安装须单独更新副本。只想从全量改为核心时，先核对已安装的扩展及其来源，再决定保留哪些。
 
 **卸载**：删掉你放进去的那些目录或链接，不动仓库本体。
 
