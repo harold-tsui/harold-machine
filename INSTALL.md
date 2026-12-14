@@ -38,9 +38,9 @@ cd harold-machine
 
 | 选择 | 装哪些 | 当前项数 |
 |---|---|---:|
-| 日常使用（`core`） | 独立入口和全部核心技能 | 12 |
-| 核心加扩展（`core` 配合 `EXTRAS`） | 在上面基础上补所需的专业扩展 | 12 加所选扩展数 |
-| 全量（`all`） | 独立入口、11 个核心技能和 7 个专业扩展 | 19 |
+| 日常使用（`core`） | 独立入口和全部核心技能 | 15 |
+| 核心加扩展（`core` 配合 `EXTRAS`） | 在上面基础上补所需的专业扩展 | 15 加所选扩展数 |
+| 全量（`all`） | 独立入口、14 个核心技能和 7 个专业扩展 | 22 |
 | 单独选装（`custom`） | 仅安装 `EXTRAS` 中列出的技能 | 按所选项计算 |
 
 具体名单见 [CATALOG.md](CATALOG.md#一技能分层)。例如，只想在写稿后做公众号排版，就在核心之外增加 `05-operations/harold-ops-wechat`。扩展可以单独选，无需装齐同组技能。
@@ -60,6 +60,9 @@ EXTRAS=()  # 例如 EXTRAS=(05-operations/harold-ops-wechat)
     core) selected=(
       using-harold-machine
       01-governance/harold-gov-gate
+      02-decision/harold-decision-frame
+      02-decision/harold-decision-systems
+      02-decision/harold-decision-design
       02-decision/harold-decision-review
       03-research/harold-research-brief
       03-research/harold-research-transcribe
