@@ -17,6 +17,7 @@ SecondBrain 负责主源归属、可找回的指针和引用维护。制作卡�
 | 复盘一次失误或改进本库方法 | 前者由 `harold-ops-weekly` 交回可验证的解释，后者由 `harold-method-governance` 评估。均不自动更新任务状态或正式标准 |
 | 判断一项外部方法是否值得收入 harold-machine | 本库 `harold-method-governance` 评估准入，候选来自哪里不改变目标集合 |
 | 调整项目目标、计划或成员分工 | `managing-projects` 先核对决定来源、授权和受影响的工作，仅按已批准范围调整，保留无关承诺 |
+| 判断原任务能否验收、关闭 | 采用 NUCLEUS 时用 `managing-tasks` 按原条件核对通过项、未测项与缺口。只要判断时不回写。另需评审指定材料时，`conducting-reviews` 将评审意见交回原任务方 |
 | 跟踪任务状态、变更任务承诺或验收条件 | 采用 NUCLEUS 时由 `managing-tasks` 核对决定、相关证据及影响。入口不明确时由 `using-nucleus` 选择 |
 | 核对岗位职责快照 | 有 `mapping-role-responsibilities` 时按其规则核对职责。项目分工交回项目，任命与赋权由有权方决定 |
 | 按 NUCLEUS 维护治理规范或修订其包内技能 | 已提供对应能力时，分别由 `maintaining-standards` 或 `authoring-nucleus-skills` 承接，不在本库注册 |

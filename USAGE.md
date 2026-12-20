@@ -119,7 +119,7 @@ Agent 先给出可以纠正的整理稿，只在有助于澄清时提问。你�
 
 ## 专业产物交给谁
 
-“是否值得投”用 `harold-decision-review` 判断代价和改选条件。“这段能说服预算负责人吗”用 `harold-production-communication` 检查主张和证据。“符合原验收要求吗”回到原判据，由有资格的复核者独立检查。可以只做其中一件。
+“是否值得投”用 `harold-decision-review` 判断代价和改选条件。“这段能说服预算负责人吗”用 `harold-production-communication` 检查主张和证据。“这份方案符合原交付清单吗”由有资格的复核者独立检查。问原任务能否验收和关闭时，采用 NUCLEUS 的团队用 `managing-tasks` 核对原条件和证据。可以只做其中一件。
 
 同一批周记录可以交两份成果。给团队的进展报告只列承诺、已核进度和待决事项。给个人的复盘回看当时能看到的证据、误判和下次练习。委托只收进度时，把复盘留给本人。多次出现的执行问题可由已采用的 NUCLEUS `evolving-agents` 做对照。本库方法归属由选装的 `harold-method-governance` 评估。
 

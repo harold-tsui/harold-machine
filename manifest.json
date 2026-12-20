@@ -95,7 +95,7 @@
     "05-operations/harold-ops-wechat/SKILL.md": "f7b6327e29a14e8d7d848cf7261f3534b82a1b9ef37b8dee6265d52bc3495ad0",
     "05-operations/harold-ops-wechat/references/publish-sop.md": "cbce6a1e1ab1cf51cf7d195ce71bc13f68872f313fa646968ff7ececd191c6dc",
     "05-operations/harold-ops-wechat/references/visual-style.md": "77236fd032807dcb4d4b99d5bf053ce5f696f1c58961acd0b6f294c8cf36562a",
-    "05-operations/harold-ops-weekly/SKILL.md": "53329258241ca08a6e5f5db00bc29933f3445df7c80ca56d5672c45e04f49eb1",
+    "05-operations/harold-ops-weekly/SKILL.md": "cdbb0c0a5c6dc4c7e0be16d3143ce58532360fce47745950c71f218d8377f6ed",
     "05-operations/harold-ops-weekly/references/reflection.md": "5080c2a6313971740c757e0746506683ea30b4b30a177430d15b7cba029c0e9a",
     "05-operations/harold-ops-weekly/references/reporting.md": "28fc3d694a87218862dfdbeb051c1e19e0b778f33aaa59537363e38137da75a4",
     "05-operations/harold-ops-xiaohongshu/SKILL.md": "126e5b5efba6d7318cd01d27b37daf1fc07d5e41091f361dd2be3dfa054230aa",
@@ -103,9 +103,9 @@
     "CATALOG.md": "eb2674c70cb77c8a966f28580027c4b5413b963e76001bc4ca6e877fc625ba95",
     "INSTALL.md": "825dfbb69697d46d6161eaba421a827bf31465204b12a35b31025616c7dfb4c4",
     "README.md": "1c3116ef2daf7ef5aaaad3c089a46e781912d30ce34690a2bf1cb29d4666de35",
-    "USAGE.md": "8cd8f87248d56b94398cb4e3b9ee938f78353fde59f35cc6acf85fa7c42b767d",
+    "USAGE.md": "33a879c662a01272077f7330d2c6cd3835a57e5342f374b9e206e8b5c1ab6378",
     "install.py": "06f5362c4b6cd2ecc580d5e805357682a8390af7c318aff761cdc84e0797ef2a",
-    "using-harold-machine/SKILL.md": "5e220fe28c06ca7fba0353530d1aff5ad3829538bfa56b0ea682ee57d505ef62",
-    "using-harold-machine/references/nucleus-integration.md": "e8c0abc9366f43739232626609fa125de7788a7d086506544c9810df842f7414"
+    "using-harold-machine/SKILL.md": "1c5a4fb64c504b859902066748fbde6df27391dfc05eee6d3e624ccc8503ddbf",
+    "using-harold-machine/references/nucleus-integration.md": "3edd1bfd80c968a835f96a207deffef6c266fa7fee5905204aee30d3ad97ab68"
   }
 }
