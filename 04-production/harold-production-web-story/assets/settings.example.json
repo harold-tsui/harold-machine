@@ -1,5 +1,5 @@
 {
-  "_comment": "复制本文件为项目根的 settings.json 再填写。profile 二选一：tencent-cos / vercel。凭证绝不写入本文件，只读各平台 CLI 的本机登录态。任何公网部署执行前需确认。",
+  "_comment": "复制本文件为项目根的 settings.json 再填写。profile 二选一：tencent-cos / vercel。凭证绝不写入本文件。项目配置仅用于规划，实际操作由已授权的部署工具执行。",
   "profile": "tencent-cos",
   "domain": "your-domain.example.com",
   "bucket": "your-bucket-appid",
@@ -8,6 +8,6 @@
     "profile": "vercel",
     "project": "your-vercel-project",
     "domain": "your-domain.com",
-    "_note": "静态页不要保留固定旧 runtime 版本的 vercel.json，用空配置 {} 或删除"
+    "_note": "若 vercel.json 固定了 runtime，先核对静态页是否依赖该配置"
   }
 }

@@ -99,6 +99,6 @@ description: "调研行业、公司、政策、竞品或市场，核查事实与
 
 ## 按需展开
 
-单条核验可以只给一句带出处和边界的答复。多问简报可按问题组织，技术对照可用一张表。参考[同一材料的长短答法](references/brief-template.md)、[分领域找信源](references/source-playbook.md)、[公开页面采集与受限处理](references/collection-playbook.md)和[对照用例](evals/cases.md)。
+单条核验可以只给一句带出处和边界的答复。多问简报可按问题组织，技术对照可用一张表。参考[同一材料的长短答法](references/brief-template.md)、[分领域找信源](references/source-playbook.md)、[公开页面采集与受限处理](references/collection-playbook.md)。
 
-只查证就到此交付。另要解释自有流程为何受限，可接 `harold-decision-systems`，方案取舍交 `harold-decision-review`，汇报结构交 `harold-production-pack`。交接保留原问题、证据位置、适用条件和未验证项。
+只查证就到此交付。另要解释自有流程为何受限，可接 `harold-decision-systems`，方案取舍交 `harold-decision-review`，汇报结构交 `harold-production-communication`。交接保留原问题、证据位置、适用条件和未验证项。

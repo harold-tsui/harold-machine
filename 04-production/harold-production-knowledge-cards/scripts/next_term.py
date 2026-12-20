@@ -174,7 +174,7 @@ def main():
         "remainingInPool": remaining,
         "exhausted": len(picked) == 0,
         "hint": ("词库已出完，建议换 category 或投喂 customTerms"
-                 if not picked else "生成释义后请执行 --commit 写回游标"),
+                 if not picked else "如需跨批去重且获准保存，生成释义后用 --commit 写回游标"),
     }
     print(json.dumps(result, ensure_ascii=False, indent=2))
 

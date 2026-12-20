@@ -102,7 +102,7 @@ async function main() {
   const server = makeServer(args.root, args.port);
   await new Promise((resolve, reject) => {
     server.once('error', reject);
-    server.listen(args.port, resolve);
+    server.listen(args.port, '127.0.0.1', resolve);
   });
 
   const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });

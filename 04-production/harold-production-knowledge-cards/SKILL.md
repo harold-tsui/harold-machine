@@ -53,12 +53,16 @@ description: 把概念、人物、案例或词表制作成适合检索、辨析�
 python3 scripts/render_deck.py --input "$project/terms.json" --output "$project/deck.html" --title "数据指标卡"
 ```
 
-需要持续出词时可参考[示例词库](references/term-bank.md)。用 `python3 scripts/next_term.py --peek --count 10 --prefix exm` 预览，用 `--bank` 指定自己的六列词库。需要跨批去重并获准保存时，完成后用同一词库和状态路径运行 `python3 scripts/next_term.py --commit --terms "$project/terms.json"`。默认状态在 `~/glossary-deck/state.json`，可用 `--state` 隔离项目。单图可参考 `assets/card-template.html`。
+需要持续出词时可参考[示例词库](references/term-bank.md)。用 `python3 scripts/next_term.py --peek --count 10 --prefix exm --state "$project/state.json"` 预览，用 `--bank` 指定自己的六列词库。需要跨批去重并获准保存时，完成后用同一词库和状态路径运行 `python3 scripts/next_term.py --commit --terms "$project/terms.json" --state "$project/state.json"`。省略 `--state` 会使用 `~/glossary-deck/state.json`。单图可参考 `assets/card-template.html`。
+
+## 制作、收录与找回
+
+只做卡就交卡。出词状态仅用于去重，不证明已收录，也不替代素材原件。已有委托时带回卡组位置、版本、来源指针、已检查的卡和待核处。
+
+若还要求入库，按授权把卡组及来源对应关系交给现有货架能力或资料管理人，由其判断主归属、维护索引与引用。只有放置建议时不移动原件、不改索引。缺少货架能力或写入权限时先交卡组和建议位置，标明未收录。取得收录回执后，从约定入口找回具体版本，抽查卡片与来源是否对应。找回旧稿或无权复查时，分别报告已执行的动作与尚未核实的结果。
 
 ## 怎么评价
 
 - **底线**　不以类比、标签或推测代替证据，不编造引语、行业基准或合规结论。尊重公开范围与个人信息边界。
 - **目标**　按委托核对覆盖、缺项和别名重复，抽出容易混淆的卡单读。约定交付网页时，实际打开文件，试翻页、筛选、目录定位、窄屏阅读和需要的离线场景。仅有数据文件时说明余下验证。
 - **品质**　可从 1 分术语堆叠、2 分能读懂但易混淆、3 分可独立解释、4 分能辨认误用、5 分能把区别迁移到陌生例子来判断。指出最值得替换的例子，未观察学习效果时保留为设计预期。
-
-练习见[知识卡用例](evals/cases.md)。

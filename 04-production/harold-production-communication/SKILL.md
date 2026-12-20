@@ -1,9 +1,9 @@
 ---
-name: harold-production-pack
-description: "把已有材料组织成报告、汇报 PPT、方案书或长文结构，按受众调整讲法，评审论点与证据能否对应，或重排重点不清的现稿时使用。可只写开场、收尾或知会短句，也可帮助用户验证听众怎样理解。只评审时给问题位置和修改建议。"
+name: harold-production-communication
+description: "组织汇报、方案书、PPT 和长文的论证，按受众调整主线、检验依据和读者理解。需要开场、结尾、知会短句或重排现稿也可使用。只汇总工作进展与待决事项时用 harold-ops-weekly 的报告模式。兼接旧名 harold-production-pack 的委托。"
 ---
 
-# 表达与影响 · 汇报结构与论证
+# 汇报与沟通 · 论证组织和受众理解
 
 ## 目标
 
@@ -12,6 +12,12 @@ description: "把已有材料组织成报告、汇报 PPT、方案书或长文�
 从原话、材料和现稿找回读者、用途、介质、时长或篇幅和每个必答问题。知会要分清变与不变，对齐要点明分歧，请决策要讲明谁在何时能决定什么、什么条件下应暂缓或停止。只追问会改变交付且材料回答不了的事。推测的顾虑、可调整的预算都标为假设。不能代用户删问、许诺或扩大权限。
 
 人掌握现场与授权，模型可以帮忙暴露误解、比较讲法、拟稿和复查。例如“您说他们怕拖慢交接，原约定写着一延误就停。我会把这个条件放在申请旁边。若这次只作知会，我会删掉请批句。”能直接写就交稿，需要一起打磨时再说明取舍。不要把下面的问题逐条抛给用户。
+
+## 先看这次交什么
+
+“写出本周进展、阻塞和待决事项”可用 `harold-ops-weekly` 的报告模式汇总。“把已有周报改成给管理层的两分钟请示”直接从原材料中提炼请求、理由和代价。若两件都要，共用同一版本的进展证据，保留原来未完成的事项，再组织请示。不能因听众偏好而抹掉限制条件。
+
+只核对论证能否说服听众，交付对应页段和修改建议。要求按既定条件独立复核时，交给有资格的评审方，采用 NUCLEUS 时可用 `conducting-reviews`。作者自检不产生独立评审资格。
 
 ## 方法论
 
@@ -75,8 +81,8 @@ description: "把已有材料组织成报告、汇报 PPT、方案书或长文�
 | 证据与异议 | 列了页码，读者仍要自己补关键推理 | 有理由和限制，但重要异议要来回翻找 | 展示最强质疑如何限制主张或改变请求，首尾和图文都保留关键条件 |
 | 理解效果，限有真实反馈时 | 复述颠倒了范围或行动 | 能复述结论，追问后才说出限制 | 在约定场景中无需提示就能准确转述要点、关键条件和自己是否要行动 |
 
-[对照用例](evals/cases.md)展示漏答、受众差异、计时与删减等边界。评价短句时，一句准确指出误解和改法即可。
+评价短句时，一句准确指出误解和改法即可。
 
 ## 按需交接
 
-核实外部事实用 `harold-research-brief`，方案取舍用 `harold-decision-review`，厘清问题用 `harold-decision-frame`。PPT 版式用 `harold-production-slides`，配图用 `harold-production-visual`，润色用 `harold-production-polish`，按选题写长文用 `harold-production-copy`。单页叙事网页和卡片可分别接 `harold-production-web-story`、`harold-production-knowledge-cards`。交接保留顺序、主张、来源、限制与待证项。扩展不可用时仍交付可用结构，说明制作、发布或验证进展。
+核实外部事实用 `harold-research-brief`，方案取舍用 `harold-decision-review`，厘清问题用 `harold-decision-frame`。PPT 版式用 `harold-production-slides`，配图用 `harold-production-visual`，润色用 `harold-production-polish`，按选题写长文用 `harold-production-copy`。单页叙事网页和卡片可分别接 `harold-production-web-story`、`harold-production-knowledge-cards`。交接保留顺序、主张、来源、限制与待证项。已有委托时，沿原位置交回版本、对应页段、自检结论和未验证的理解效果。扩展不可用时仍交付可用结构，说明制作、发布或验证进展。
